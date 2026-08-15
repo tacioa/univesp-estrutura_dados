@@ -38,6 +38,10 @@ void exibirLista(Lista* l) {
     printf("\"\n");
 }
 
+/**
+ * esta busca precisa percorrer todas a lista verificando se o indice não utltrapassou
+ * a quantidade de elementos, alem de comparar a chave
+ * /
 int buscaSequencial(Lista* l, CHAVE c) {
     int i = 0;
     while (i < l->nroElem) {
@@ -45,17 +49,44 @@ int buscaSequencial(Lista* l, CHAVE c) {
         else i++;
     }
     return -1;
-}
+}// */
 
+/**
+ * esta busca adcionar uma item no final com a chave procurada, assim ele sempre irá percorrer
+ * toda a lista, porem apenas fará a comparação da chave.
+ * Mas cuidado a lista deve ser criada com um item a mais para ser o sentinela, para que se houve todos os item
+ * ainda sim consiga adicionar
+ * /
 int buscaSentinela(Lista* l, CHAVE c) {
     int i = 0;
     l->a[l->nroElem].chave = c;
     while (l->a[i].chave != c) i++;
-    if( i == l->a[i].chave ) return -1;
+    if( i == l->nroElem ) return -1;
     else return i;
+} // */
+
+/**
+ * A busca binário, compara sempre o item do meio da lista, uma vez que lista esta ordenada
+ * desta forma eliminando metade dos itens na busca
+ */
+int buscaBinaria(Lista* l, CHAVE c){
+    int esq, dir, meio;
+    esq = 0;
+    dir = l->nroElem;
+    while(esq <= dir) {
+        meio = ((esq + dir) / 2);
+        if( l->a[meio].chave == c ) return meio;
+        else {
+            if(l->a[meio].chave < c) esq = meio + 1;
+            else dir = meio -1;
+        }
+    }
 }
 
-bool inserirElementoListaOrdenada(Lista* l, Registro r) {
+/**
+ * esta nova implementação é manter todos os registros ordernados
+*/
+bool inserirElementoLista(Lista* l, Registro r) {
     if( l->nroElem == MAX ) return false;
 
     // p será a posição que será inserido, ser for o maior e tiver 7 elementos, será inserido na 7 posição
@@ -71,11 +102,15 @@ bool inserirElementoListaOrdenada(Lista* l, Registro r) {
     l->a[p] = r;
     l->nroElem++;
 
-    return tr
+    return true;
+}
 
 bool excluirElementeLista(CHAVE c, Lista* l) {
     int pos, j;
-    pos = buscaSequencial(l, c);
+    // a busca sequencial é mais lenta
+    // pos = buscaSequencial(l, c);
+    // assim será mais rápido
+    pos = buscaBinaria(l, c);
     if( j == -1 ) return false;
     for( j = pos; j< l->nroElem - 1; j++  ) {
         l->a[j] = l->a[j+1];
