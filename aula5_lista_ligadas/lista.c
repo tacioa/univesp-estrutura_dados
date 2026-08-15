@@ -78,7 +78,7 @@ int buscaSequencialOrd(Lista* l, CHAVE c) {
     
 }
 
-// obterm o próximo item vazio para a inserção
+// obtem o próximo item vazio para a inserção
 // é um método auxiliar
 int obterNo(Lista* l){
     int resultado = l->dispo;
