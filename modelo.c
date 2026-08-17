@@ -1,10 +1,9 @@
-// #include <stdbool.h>
-
+#include <stdbool.h>
 // memori allocation
 // #include <malloc.h>
-// #include <stdio.h>
-// #include <stdlib.h>
-// #include <time.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
 
 #define MAX 50
 
@@ -38,7 +37,9 @@ int tamanho(Lista* l) {
 }
 
 void exibirLista(Lista* l) {
-    // 
+    printf("Lista: \" ");
+    
+    printf("\"\n");
 }
 
 Pont buscaSequencial(Lista* l, CHAVE c) {
@@ -66,7 +67,11 @@ void reinicializacao(Lista* l) {
 }
 
 int num_randomico(){
-    // 
+    int min = 1;
+    int max = 10000;
+    int r = rand();
+    // printf("Numero randomico %i\n", rand);
+    return (r % ( max - min + 1 )) + min;
 }
 
 Registro novoRegistro() {
